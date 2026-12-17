@@ -1,4 +1,6 @@
-name: Build Mahsoob APK
+
+        
+          name: Build Mahsoob APK
 
 on:
   workflow_dispatch:
@@ -31,13 +33,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-            build-essential git zip unzip \
-            python3-pip python3-venv \
-            autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev \
-            libncursesw5-dev libtinfo5 \
-            cmake libffi-dev libssl-dev
+          sudo apt-get install -y build-essential git zip unzip python3-pip python3-venv autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
 
       - name: Install Buildozer
         run: |
@@ -45,18 +41,16 @@ jobs:
           python3 -m pip install --user buildozer "cython==0.29.33"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Cache Android files
-        uses: actions/cache@v4
-        with:
-          path: |
-            .buildozer
-            ~/.buildozer
-          key: mahsoob-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
-          restore-keys: |
-            mahsoob-${{ runner.os }}-
+      - name: Prepare Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-33" "build-tools;35.0.0"
 
       - name: Build APK
-        run: buildozer android debug
+        run: |
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          export ANDROID_HOME="$ANDROID_SDK_ROOT"
+          buildozer android debug
 
       - name: Save APK
         uses: actions/upload-artifact@v4
