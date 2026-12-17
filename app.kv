@@ -1,0 +1,135 @@
+#:kivy 2.1.0
+ScreenManager:
+    LoginScreen:
+        name: 'login'
+    HomeScreen:
+        name: 'home'
+    ShopScreen:
+        name: 'shop'
+
+<LoginScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: '24dp'
+        spacing: '14dp'
+        canvas.before:
+            Color:
+                rgba: .96,.95,.91,1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Widget:
+            size_hint_y: .25
+        Label:
+            text: '📒\nمحسوب'
+            font_size: '34sp'
+            color: .12,.20,.18,1
+            bold: True
+            size_hint_y: .25
+        TextInput:
+            id: username
+            hint_text: 'اسم المستخدم'
+            text: 'owner'
+            multiline: False
+            size_hint_y: None
+            height: '48dp'
+        TextInput:
+            id: pin
+            hint_text: 'الرقم السري'
+            password: True
+            text: ''
+            multiline: False
+            size_hint_y: None
+            height: '48dp'
+        Button:
+            text: 'دخول'
+            size_hint_y: None
+            height: '50dp'
+            on_release: app.login(username.text,pin.text)
+        Label:
+            text: 'حفظ محلي • يعمل دون إنترنت'
+            color: .3,.35,.32,1
+            size_hint_y: .15
+        Widget:
+            size_hint_y: .15
+
+<HomeScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: '14dp'
+        spacing: '10dp'
+        Label:
+            text: 'محسوب | محلاتك'
+            font_size: '24sp'
+            size_hint_y: None
+            height: '48dp'
+            color: .1,.2,.17,1
+        Button:
+            text: '+ إضافة محل'
+            size_hint_y: None
+            height: '48dp'
+            on_release: app.add_shop_dialog()
+        ScrollView:
+            GridLayout:
+                id: shop_list
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: '7dp'
+        Button:
+            text: 'تسجيل الخروج'
+            size_hint_y: None
+            height: '44dp'
+            on_release: app.logout()
+
+<ShopScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: '12dp'
+        spacing: '8dp'
+        Label:
+            id: shop_title
+            text: 'المحل'
+            font_size: '23sp'
+            size_hint_y: None
+            height: '45dp'
+            color: .1,.2,.17,1
+        Label:
+            id: shop_summary
+            text: ''
+            size_hint_y: None
+            height: '35dp'
+            color: .25,.3,.28,1
+        GridLayout:
+            cols: 2
+            spacing: '8dp'
+            Button:
+                text: 'إضافة صنف'
+                on_release: app.add_item()
+            Button:
+                text: 'عرض الأصناف'
+                on_release: app.show_data('items','الأصناف')
+            Button:
+                text: 'إضافة عميل'
+                on_release: app.add_customer()
+            Button:
+                text: 'إضافة مورد'
+                on_release: app.add_supplier()
+            Button:
+                text: 'عرض الحسابات'
+                on_release: app.show_data('parties','العملاء والموردون')
+            Button:
+                text: 'تسجيل مصروف'
+                on_release: app.add_expense()
+            Button:
+                text: 'عرض المصروفات'
+                on_release: app.show_data('expenses','المصروفات')
+            Button:
+                text: 'نسخة احتياطية محلية'
+                on_release: app.backup()
+        Widget:
+        Button:
+            text: 'رجوع للمحلات'
+            size_hint_y: None
+            height: '46dp'
+            on_release: app.root.current='home'; app.refresh_shops()
