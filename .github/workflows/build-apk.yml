@@ -1,6 +1,6 @@
 
         
-          name: Build Mahsoob APK
+name: Build Mahsoob APK
 
 on:
   workflow_dispatch:
