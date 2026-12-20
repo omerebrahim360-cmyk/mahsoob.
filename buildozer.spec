@@ -14,6 +14,7 @@ android.api = 33
 android.minapi = 23
 android.archs = arm64-v8a, armeabi-v7a
 android.allow_backup = True
+android.archs = arm64-v8a
 
 [buildozer]
 log_level = 2
